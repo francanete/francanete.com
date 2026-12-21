@@ -3,8 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../lib/data';
 import { getLiveNotes } from '../lib/content/notes';
 
-const notes = await getLiveNotes();
-const featuredNotes = notes.slice(0, 3);
+const [featuredNote] = await getLiveNotes();
 const labProjectNames = new Intl.ListFormat('en-GB', {
   style: 'long',
   type: 'conjunction',
@@ -12,8 +11,8 @@ const labProjectNames = new Intl.ListFormat('en-GB', {
 ---
 
 <BaseLayout
-  title="Fran Canete — Full-Stack Product Engineer"
-  description="Portfolio of Fran Canete, a Manchester-based full-stack product engineer building enterprise integrations, AI-enabled SaaS products, and workflow software."
+  title="Fran Canete — Full-Stack Software Engineer"
+  description="Fran Canete is a Full-Stack Software Engineer in Manchester working on ConnexAI’s core product and enterprise integrations. Independent projects include Agent CRM."
 >
   <main id="main">
     <section id="home" class="section-hero-personal">
@@ -21,12 +20,11 @@ const labProjectNames = new Intl.ListFormat('en-GB', {
         <div class="hero-personal-grid">
           <div class="hero-personal-text">
             <h1 class="page-title">
-              Full-stack product engineer building <em>AI-enabled products</em>,
-              enterprise integrations, and workflow software.
+              Full-Stack <em>Software Engineer</em>
             </h1>
             <p class="hero-lead">
-              I turn complex workflows into reliable software, combining
-              practical full-stack engineering with AI where it adds real value.
+              I work on the core product and enterprise integrations at ConnexAI
+              in Manchester. Independently, I build AI tools and open-source software.
             </p>
             <div class="hero-actions">
               <a href="/work" class="hero-action-primary">
@@ -50,12 +48,20 @@ const labProjectNames = new Intl.ListFormat('en-GB', {
           <aside class="hero-start-here">
             <div class="label">Start here</div>
             <ul class="picks">
-              {featuredNotes.map((note, index) => (
+              <li class="pick">
+                <span class="kind">01 · Work</span>
+                <a href="/work">What I build at ConnexAI →</a>
+              </li>
+              <li class="pick">
+                <span class="kind">02 · Lab</span>
+                <a href="/lab#agent-crm" data-astro-reload>Agent CRM case study →</a>
+              </li>
+              {featuredNote && (
                 <li class="pick">
-                  <span class="kind">{String(index + 1).padStart(2, '0')} · Note</span>
-                  <a href={`/notes/${note.id}`}>{note.data.title.replace(/\.$/, '')} →</a>
+                  <span class="kind">03 · Note</span>
+                  <a href={`/notes/${featuredNote.id}`}>{featuredNote.data.title.replace(/\.$/, '')} →</a>
                 </li>
-              ))}
+              )}
             </ul>
           </aside>
         </div>
@@ -68,8 +74,8 @@ const labProjectNames = new Intl.ListFormat('en-GB', {
         <div class="now-strip">
           <span class="now-label">Now</span>
           <span class="now-body"
-            >Building enterprise integrations at ConnexAI while turning AI-enabled
-            SaaS products into case studies for practical implementation work.</span
+            >Working on ConnexAI’s core product and enterprise integrations.
+            In the Lab, I’m building Agent CRM for personal AI agents.</span
           >
         </div>
       </div>
@@ -88,12 +94,11 @@ const labProjectNames = new Intl.ListFormat('en-GB', {
               <div class="body">
                 <div class="title-row">
                   <span class="kind">Work</span>
-                  <h3>Integrations at ConnexAI</h3>
+                  <h3>Product engineering at ConnexAI</h3>
                 </div>
                 <p>
-                  Chrome extension, Azure Entra, Jira, Teams. Building platform
-                  connectors that turn customer workflow problems into reliable
-                  product features.
+                  I work on the core contact centre platform and connect it to
+                  tools customers use every day, including Jira and Microsoft Teams.
                 </p>
               </div>
               <span class="date">Updated May 2026</span>
@@ -124,14 +129,11 @@ const labProjectNames = new Intl.ListFormat('en-GB', {
               <div class="body">
                 <div class="title-row">
                   <span class="kind">Lab</span>
-                  <h3>Side projects</h3>
+                  <h3>Independent AI projects</h3>
                 </div>
                 <p>
-                  {labProjectNames} — independent product and open-source work
-                  spanning AI workflows, deterministic agent tooling, async
-                  processing, structured extraction, embeddings, data integrity,
-                  review loops, and the safeguards that make automation useful in
-                  practice.
+                  I build {labProjectNames}. In Agent CRM, I use SQLite to give
+                  personal AI agents a reliable record of contacts and follow-ups.
                 </p>
               </div>
               <span class="date">Updated Sep 2026</span>

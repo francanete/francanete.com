@@ -1358,6 +1358,7 @@ img {
   flex-direction: column;
 }
 .lab-case {
+  scroll-margin-top: 6rem;
   padding: 48px 0;
   border-top: 1px solid var(--rule);
 }
