@@ -43,7 +43,7 @@ const displayStatus = (status: string, statusLabel?: string) =>
             const platformStack = project.techStack.filter((technology) => !aiStack.has(technology));
 
             return (
-              <article class="lab-case">
+              <article id={project.id} class="lab-case">
                 <header class="lab-case-head">
                   <div class="left">
                     <span class="num">{String(index + 1).padStart(2, '0')}</span>
